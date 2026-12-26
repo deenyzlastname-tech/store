@@ -1,0 +1,200 @@
+<title>DSHub partnerships</title>
+<meta name="claude:search" content="A DSHub partnership page for Nigeria. Manufacturers browse publicly listed stores by zone or town, shortlist them and prepare a partnership enquiry.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+/* layout: hero with clickable zone map, then store finder, partnership options, steps, enquiry */
+:root{--bg:#f4f5fa;--card:#fff;--fg:#161a38;--mute:#565b78;--line:#d8daea;--brand:#232a6b;--onbrand:#fff;--gold:#f5b81c;--ongold:#1d1800;
+--display:"Bricolage Grotesque",system-ui,sans-serif;--body:"Instrument Sans",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1126;--card:#181b38;--fg:#eceefb;--mute:#a9adcb;--line:#30345c;--brand:#aab4ff;--onbrand:#10122a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1126;--card:#181b38;--fg:#eceefb;--mute:#a9adcb;--line:#30345c;--brand:#aab4ff;--onbrand:#10122a;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 var(--body)}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.1rem,6vw,3.6rem);font-weight:800}
+h2{font-size:clamp(1.5rem,3.5vw,2.1rem);margin-bottom:8px}
+h3{font-size:1.15rem}
+p{margin:0;max-width:62ch}
+.mute{color:var(--mute)}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding-block:10px}
+nav b{font:800 1.3rem var(--display);margin-right:auto}
+nav a{color:var(--fg);text-decoration:none;font-weight:500}
+section{padding-block:44px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+.hero>*{min-width:0}
+.btn{display:inline-block;font:600 .95rem var(--body);border:1px solid var(--brand);background:transparent;color:var(--brand);border-radius:6px;padding:10px 16px;cursor:pointer;text-decoration:none}
+.btn.fill{background:var(--gold);border-color:var(--gold);color:var(--ongold)}
+.btn[aria-pressed="true"]{background:var(--brand);color:var(--onbrand)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.map{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.map button{min-height:96px;border:0;border-radius:6px;background:var(--brand);color:var(--onbrand);font:600 .95rem var(--body);cursor:pointer;padding:8px;text-align:left;display:flex;flex-direction:column;justify-content:space-between}
+.map button span{font:800 1.6rem var(--display)}
+.map button[aria-pressed="true"]{background:var(--gold);color:var(--ongold)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 12px}
+input,select,textarea{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px;width:100%;min-width:0}
+.filters>*{flex:1 1 200px;width:auto}
+.filters>.btn{flex:0 0 auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card .btn{margin-top:auto}
+ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;padding:0;margin:20px 0 0;list-style:none;counter-reset:s}
+ol li{counter-increment:s;border-top:4px solid var(--gold);padding-top:10px}
+ol li::before{content:"Step " counter(s);display:block;color:var(--mute);font-size:.85rem}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+form label{display:flex;flex-direction:column;gap:4px;font-weight:500;min-width:0}
+.full{grid-column:1/-1}
+#out{margin-top:20px}
+#msg{min-height:240px}
+footer{border-top:1px solid var(--line);padding-block:24px}
+@media(max-width:760px){.hero,form{grid-template-columns:1fr}nav .hide{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<header><nav class="wrap"><b>DSHub</b><a href="#stores">Stores</a><a href="#partner" class="hide">Ways to partner</a><a href="#enquire" class="btn fill">Enquire <span id="count"></span></a></nav></header>
+<main class="wrap">
+<section class="hero">
+ <div style="display:flex;flex-direction:column;gap:18px">
+  <h1>Put your products on more shelves across Nigeria</h1>
+  <p class="mute">Explore stores across Nigeria's six zones, shortlist the ones you want to reach and tell DSHub how you want to work together.</p>
+  <div class="row"><a class="btn fill" href="#stores">Explore stores</a><a class="btn" href="#enquire">Become a partner</a></div>
+ </div>
+ <div><p style="font-weight:600;margin-bottom:8px">Choose a zone</p><div class="map" id="map"></div></div>
+</section>
+<section id="stores">
+ <h2>Find stores to target</h2>
+ <p class="mute">Shortlist the stores you would like DSHub to approach for you.</p>
+ <div class="filters">
+  <input id="q" type="search" placeholder="Search town or store" aria-label="Search town or store">
+  <select id="zone" aria-label="Zone"></select>
+  <button class="btn" id="reset" type="button">Clear filters</button>
+ </div>
+ <p class="mute" id="found" aria-live="polite"></p>
+ <div class="grid" id="list"></div>
+</section>
+<section id="partner">
+ <h2>Ways to partner</h2>
+ <div class="grid">
+  <div class="card"><h3>Stocking and listing</h3><p class="mute">Ask DSHub to help get your products into the stores you shortlist.</p></div>
+  <div class="card"><h3>Regional distribution</h3><p class="mute">Work with DSHub to move goods into a zone where you have little coverage.</p></div>
+  <div class="card"><h3>In-store promotion</h3><p class="mute">Run sampling, displays and product launches at the point of sale.</p></div>
+  <div class="card"><h3>Market feedback</h3><p class="mute">Agree on regular reports about what sells, where and how fast.</p></div>
+ </div>
+</section>
+<section>
+ <h2>How it works</h2>
+ <ol>
+  <li><h3>Send an enquiry</h3><p class="mute">Tell us about your company, products and target areas.</p></li>
+  <li><h3>Share documents</h3><p class="mute">CAC registration, plus NAFDAC or SON certification where your product needs it.</p></li>
+  <li><h3>Agree terms</h3><p class="mute">Pricing, margins, delivery, payment and returns.</p></li>
+  <li><h3>Start with a pilot</h3><p class="mute">Begin in a few stores, review sales, then expand.</p></li>
+ </ol>
+</section>
+<section id="enquire">
+ <h2>Partnership enquiry</h2>
+ <p class="mute" id="picked"></p>
+ <form id="form">
+  <label class="full">Company name<input id="company" required></label>
+  <label>Your name<input id="person" required></label>
+  <label>Your email<input id="email" type="email" required></label>
+  <label>Product category<select id="fcat" required></select></label>
+  <label>Partnership type<select id="type"><option>Stocking and listing</option><option>Regional distribution</option><option>In-store promotion</option><option>Market feedback</option></select></label>
+  <label class="full">Products and target areas<textarea id="about" rows="4" required></textarea></label>
+  <div class="full"><button class="btn fill">Prepare enquiry</button></div>
+ </form>
+ <div id="out" hidden>
+  <h3>Your enquiry is ready. It has not been sent yet.</h3>
+  <p class="mute" id="how" style="margin:6px 0 10px"></p>
+  <textarea id="msg" readonly aria-label="Your enquiry"></textarea>
+  <div class="row" style="margin-top:10px"><button class="btn fill" id="copy" type="button">Copy enquiry</button><a class="btn" id="mail" target="_blank" rel="noopener">Open in email app</a></div>
+ </div>
+</section>
+</main>
+<footer><div class="wrap mute">DSHub, Nigeria<br>Email: <span style="user-select:all">dinisoft.dev@gmail.com</span></div></footer>
+<script>
+const EMAIL="dinisoft.dev@gmail.com";
+const ZONES=["North West","North Central","North East","South West","South South","South East"]; // order matches the zone grid
+const C={f:"Food and drinks",p:"Personal care",h:"Household goods",m:"Health products",e:"Electronics"};
+// Public listings, gathered 26 December 2026. None is a confirmed DSHub partner.
+const P="https://sparnigeria.com/store-locator/",M="https://nigeriansearchguide.com/contact-details-of-all-market-square-malls-in-nigeria/";
+const F="https://www.finelib.com/",R="https://ranked.ng/supermarkets/",A="https://abujaguide.com.ng/listing/prince-ebeano-supermarket-abuja/";
+const STORES=[
+ ["Justrite Superstore","Lagos","South West","55 Ipaja Road, Ipaja",F+"listing/Justrite-Superstore/15173"],
+ ["FoodCo Bodija","Oyo","South West","Secretariat Road, opposite Aare Avenue, Bodija, Ibadan","https://ng.africabz.com/oyo/foodco-bodija-53214"],
+ ["Jifatu Supermarket","Kano","North West","Zaria Road, Trade Fair Area, Kano",F+"cities/kano/shopping/supermarkets"],
+ ["Grand Square Supermarket","Kano","North West","5 Bompai Road, Fagge, Kano",F+"cities/kano/shopping/supermarkets"],
+ ["Sahad Stores, Garki","FCT","North Central","1512 Uke Street, Garki 2, Abuja",F+"listing/Sahad-Stores-Limited/31363/"],
+ ["Prince Ebeano, Wuse","FCT","North Central","9 Cape Town Street, Wuse Zone 4, Abuja",A],
+ ["Prince Ebeano, Lokogoma","FCT","North Central","Plot 551 Abdulsalami Abubakar Road, Lokogoma, Abuja",A],
+ ["Today's Super Store","Borno","North East","Off Lagos Street, opposite Fizzan filling station, Maiduguri",R+"maiduguri"],
+ ["Gumalti Super Store","Borno","North East","Jos Road, Maiduguri",R+"maiduguri"],
+ ["Shafa Super Store","Bauchi","North East","10 Makera, Wunti Street, Bauchi",R+"bauchi"],
+ ["Market Square, Ada-George","Rivers","South South","9 Ada-George Road, Mgbuoba, Port Harcourt","https://ranked.ng/place/market-square-port-harcourt"],
+ ["Roban Stores","Enugu","South East","Enugu. Street address to be confirmed","https://robanstores.com/"],
+ ["SPAR Opebi","Lagos","South West","Adebola House, 40 Opebi Road, Ikeja",P],
+ ["SPAR Ikoyi","Lagos","South West","77 Awolowo Road, Ikoyi, Lagos",P],
+ ["SPAR Surulere","Lagos","South West","Adeniran Ogunsanya Street, Surulere, Lagos",P],
+ ["Jendol Superstores, Egbeda","Lagos","South West","60 Egbeda-Idimu Road, Egbeda, Lagos","https://jendolstores.com/"],
+ ["Market Square, Maryland","Lagos","South West","Maryland Mall, 350/360 Ikorodu Road, Ikeja",M],
+ ["SPAR Wuse II","FCT","North Central","Banex Plaza, 740 Aminu Kano Crescent, Wuse II, Abuja",P],
+ ["SPAR Ceddi Plaza","FCT","North Central","Plot 264, Central Business District, Abuja",P],
+ ["Market Square, Gwarinpa","FCT","North Central","Plot 1027 Kado-Gwarinpa Expressway, Abuja",M],
+ ["SPAR Port Harcourt","Rivers","South South","1 Azikiwe Road, next to Government House, Port Harcourt",P],
+ ["SPAR Calabar","Cross River","South South","Mary Slessor Avenue, Calabar",P],
+ ["Market Square, Sapele Road","Edo","South South","121 Sapele Road, Benin City",M],
+ ["Market Square, Yenagoa","Bayelsa","South South","Mbiama-Yenagoa Road, Opolo Epie, Yenagoa",M],
+ ["Market Square, Uyo","Akwa Ibom","South South","Tropicana Mall, Udo Udoma Avenue, Uyo",M],
+ ["SPAR Enugu","Enugu","South East","Nkpokiti Road, Independence Layout, Enugu",P],
+ ["Market Square, Ogui Road","Enugu","South East","1 Ekpunobi Avenue, Ogui Road, Enugu",M],
+ ["Market Square, Aba","Abia","South East","Plots 8 and 9 Factory Road, Aba",M],
+ ["Market Square, Owerri","Imo","South East","Government Station Layout, Owerri",M],
+ ["H-Medix, Wuse 2","FCT","North Central","48 Adetokunbo Ademola Crescent, Wuse 2, Abuja","https://abujaguide.com.ng/listing/h-medix-abuja/"],
+ ["H-Medix, Garki","FCT","North Central","794 Ahmadu Bello Way, Garki, Abuja","https://abujaguide.com.ng/listing/h-medix-abuja/"],
+ ["H-Medix, Gwarinpa","FCT","North Central","87 4th Avenue, Gwarinpa, Abuja","https://abujaguide.com.ng/listing/h-medix-abuja/"],
+ ["H-Medix, Maitama","FCT","North Central","43 Gana Street, Maitama, Abuja","https://abujaguide.com.ng/listing/h-medix-abuja/"],
+ ["H-Medix, Asokoro","FCT","North Central","Yakubu Gowon Crescent, Asokoro, Abuja","https://abujaguide.com.ng/listing/h-medix-abuja/"],
+ ["Sahad Stores, Central Business District","FCT","North Central","Plot 1356 Abubakar Tafawa Balewa Way, Abuja","https://sahadstores.com/"],
+ ["Sahad Stores, Area 11","FCT","North Central","Area 11, Abuja. Street address to be confirmed","https://sahadstores.com/"],
+ ["Sahad Stores, Maiduguri","Borno","North East","Maiduguri. Street address to be confirmed","https://sahadstores.com/"],
+ ["Sahad Stores, Dutse","Jigawa","North West","Dutse. Street address to be confirmed","https://sahadstores.com/"],
+ ["Sahad Stores, Zoo Road","Kano","North West","Zoo Road, Gyadi-Gyadi, Tarauni, Kano","https://mapcarta.com/W283109888"],
+ ["Market Square, Capitol Mall","Kaduna","North West","Capitol Mall, Zaria Road, Barnawa, Kaduna","https://www.bellanaija.com/2023/12/market-square-in-kaduna/"],
+ ["Sidi and Sons Supermarket","Kaduna","North West","1-4 Ahmadu Bello Way, Sabon Gari, Kaduna","https://www.finelib.com/cities/kaduna/shopping/supermarkets"],
+ ["Champerico Supermarket","Kaduna","North West","6 Muhammadu Buhari Way, Kaduna","https://www.finelib.com/cities/kaduna/shopping/supermarkets"],
+ ["Silvercube Supermarket","Kaduna","North West","Kaduna Club Shopping Complex, opposite Hamdala Motel, Kaduna","https://www.finelib.com/cities/kaduna/shopping/supermarkets"]
+].map(([name,state,zone,address,source],id)=>({id,name,state,zone,address,source}));
+
+const $=id=>document.getElementById(id), picks=new Set();
+const opts=(el,first,list)=>{el.add(new Option(first,""));list.forEach(v=>el.add(new Option(v)))};
+opts($("zone"),"All zones",ZONES);opts($("fcat"),"Select a category",["Food and drinks","Personal care","Household goods","Health products","Electronics","Other"]);
+ZONES.forEach(z=>{const b=document.createElement("button");b.type="button";b.dataset.z=z;
+ b.innerHTML=z+"<span>"+STORES.filter(s=>s.zone===z).length+"</span>";
+ b.onclick=()=>{$("zone").value=$("zone").value===z?"":z;render();$("stores").scrollIntoView()};$("map").append(b)});
+function render(){
+ const q=$("q").value.trim().toLowerCase(),z=$("zone").value;
+ const hits=STORES.filter(s=>(!z||s.zone===z)&&(s.name+" "+s.state+" "+s.address).toLowerCase().includes(q));
+ document.querySelectorAll("#map button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.z===z));
+ $("found").textContent=hits.length?hits.length+(hits.length===1?" store":" stores"):"No store matches. Clear the filters, or send an enquiry naming the area you need.";
+ $("list").replaceChildren(...hits.map(s=>{const d=document.createElement("article");d.className="card";
+  d.innerHTML=`<h3>${s.name}</h3><p class="mute">${s.state==="FCT"?"FCT":s.state+" State"}, ${s.zone}</p><p>${s.address}</p><a href="${s.source}" target="_blank" rel="noopener" style="color:var(--brand);font-size:.88rem">Listing source</a>`;
+  const b=document.createElement("button");b.type="button";b.className="btn";
+  const paint=()=>{b.textContent=picks.has(s.id)?"Shortlisted":"Add to shortlist";b.setAttribute("aria-pressed",picks.has(s.id))};
+  b.onclick=()=>{picks.has(s.id)?picks.delete(s.id):picks.add(s.id);paint();shortlist()};paint();d.append(b);return d}));
+}
+const names=()=>[...picks].map(i=>STORES[i].name);
+function shortlist(){$("count").textContent=picks.size?"("+picks.size+")":"";
+ $("picked").textContent=picks.size?"Shortlisted: "+names().join(", "):"You can shortlist stores above, or enquire without choosing any.";$("out").hidden=true}
+["q","zone"].forEach(i=>$(i).addEventListener("input",render));
+$("reset").onclick=()=>{$("q").value=$("zone").value="";render()};
+$("form").oninput=()=>$("out").hidden=true;
+$("form").onsubmit=e=>{e.preventDefault();
+ $("msg").value=`DSHub partnership enquiry\n\nCompany: ${$("company").value}\nContact: ${$("person").value}\nEmail: ${$("email").value}\nCategory: ${$("fcat").value}\nPartnership type: ${$("type").value}\nShortlisted stores: ${names().join(", ")||"None chosen"}\n\n${$("about").value}`;
+ $("how").textContent="Copy it and email it to "+EMAIL+".";
+ $("mail").href="mailto:"+EMAIL+"?subject="+encodeURIComponent("DSHub partnership enquiry")+"&body="+encodeURIComponent($("msg").value);
+ $("out").hidden=false;$("out").scrollIntoView()};
+$("copy").onclick=()=>navigator.clipboard.writeText($("msg").value).then(()=>$("copy").textContent="Copied",()=>{$("msg").select();$("copy").textContent="Press Ctrl+C to copy"});
+render();shortlist();
+</script>
